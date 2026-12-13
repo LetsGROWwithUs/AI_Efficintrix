@@ -61,15 +61,18 @@
   <!-- ===================================================================== -->
   <script>
     const SITE_CONFIG = {
-      // CHANGE THIS TO 'live' TO SHOW THE LIVE DEMO POPUP ON PAGE LOAD.
-      // Change to 'offline' or '' to hide it.
-      DEMO_STATUS: 'live', 
+ const SITE_CONFIG = {
+  demoStatus: 'live', 
 
-      // LIVE DEMO POPUP CONTENT
-      DEMO_TITLE: 'Free Live GenAI & Agentic AI Workshop',
-      DEMO_DATE_TIME: 'This Sunday • 11:00 AM IST (Live on Zoom)',
-      DEMO_DESCRIPTION: 'Join our lead architects for a 90-minute live hands-on session building an autonomous RAG agent from scratch. Q&A included.',
-
+  demoDetails: {
+    badge: 'UPCOMING FREE LIVE SESSION',
+    title: 'Live Architecture Demo: Building Production Agentic AI',
+    date: 'Sunday, December 20, 2026',
+    time: '12:00 PM – 12:30 PM IST (Zoom Live)',
+    meetingLink: 'https://zoom.us/j/YOUR_MEETING_ID', // Saved to Google Sheet & sent only when Reminder runs
+    description: 'Join our live interactive engineering walkthrough. See how multi-agent tool loops, RAG pipelines, and LLMOps guardrails work in real production environments—plus live Q&A.',
+    courseTag: 'Free Live Demo Session'
+  },
       // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW:
       GOOGLE_SHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbxqQLcESwltuqHz5UEV2Yrr83HRm51VvbLdaX3o5F2C8f10DGWcR8vEQKmf3fPpLDGw/exec'
     };
