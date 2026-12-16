@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      Efficentrix | Advanced Generative AI & Agentic AI Masterclasses
+      Efficentrix Group | Advanced Generative AI & Agentic AI Masterclasses
     </title>
 
-    <!-- Fonts & Tailwind CSS -->
+    <!-- Brand Kit Fonts: Instrument Serif (Display), Public Sans (Body/UI), IBM Plex Mono (Mono/Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,8 +24,20 @@
         theme: {
           extend: {
             fontFamily: {
-              sans: ["Plus Jakarta Sans", "sans-serif"],
-              mono: ["JetBrains Mono", "monospace"],
+              display: ["Instrument Serif", "serif"],
+              sans: ["Public Sans", "sans-serif"],
+              mono: ["IBM Plex Mono", "monospace"],
+            },
+            colors: {
+              brand: {
+                bg: "#030E02",
+                panel: "#0B2121",
+                recessed: "#05130E",
+                ink: "#F2F7F6",
+                accent: "#66DC8A",
+                accentDim: "#0A1D0C",
+                muted: "#7C8C89",
+              },
             },
           },
         },
@@ -33,60 +45,166 @@
     </script>
 
     <style>
+      :root {
+        --bg: #030E02;
+        --panel: #0B2121;
+        --recessed: #05130E;
+        --ink: #F2F7F6;
+        --accent: #66DC8A;
+        --accent-dim: #0A1D0C;
+        --muted: #7C8C89;
+        --line: rgba(242, 247, 246, 0.10);
+        --line-strong: rgba(242, 247, 246, 0.18);
+      }
+
       ::-webkit-scrollbar {
         width: 7px;
       }
       ::-webkit-scrollbar-track {
-        background: #041510;
+        background: var(--bg);
       }
       ::-webkit-scrollbar-thumb {
-        background: #134e3a;
-        border-radius: 4px;
+        background: var(--panel);
+        border: 1px solid var(--line-strong);
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: #1a664c;
+        background: #123333;
       }
 
-      .clean-card {
-        background: #08221a;
-        border: 1px solid #144536;
+      body {
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", sans-serif;
+        line-height: 1.6;
       }
 
-      .clean-nav {
-        background: rgba(4, 21, 16, 0.94);
+      .font-display {
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        letter-spacing: -0.005em;
+      }
+
+      .brand-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .brand-tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .brand-card {
+        background-color: var(--panel);
+        border: 1px solid var(--line-strong);
+      }
+
+      .brand-card-accent {
+        background-color: var(--panel);
+        border: 1.5px solid var(--accent);
+      }
+
+      .brand-recessed {
+        background-color: var(--recessed);
+        border: 1px solid var(--line);
+      }
+
+      .brand-nav {
+        background: rgba(3, 14, 2, 0.94);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
       }
 
-      /* Basic, clean, non-flashy button styles */
+      .brand-section {
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* Orbit Rule Divider from Brand Kit */
+      .orbit-rule {
+        width: 100%;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 0 24px;
+      }
+      .orbit-rule .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      .orbit-rule .line {
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      /* Clean, Architectural Brand Buttons */
       .btn-primary {
-        background-color: #16a34a;
-        color: #ffffff;
-        border: 1px solid #15803d;
-        transition: background-color 0.15s ease;
+        background-color: var(--accent);
+        color: var(--bg);
+        border: 1px solid var(--accent);
+        font-weight: 600;
+        transition: opacity 0.15s ease, transform 0.1s ease;
       }
       .btn-primary:hover {
-        background-color: #15803d;
+        opacity: 0.92;
       }
 
       .btn-secondary {
-        background-color: #0b2d23;
-        color: #e2e8f0;
-        border: 1px solid #1b5442;
-        transition:
-          background-color 0.15s ease,
-          border-color 0.15s ease;
+        background-color: var(--accent-dim);
+        color: var(--accent);
+        border: 1px solid var(--accent);
+        font-weight: 500;
+        transition: background-color 0.15s ease, color 0.15s ease;
       }
       .btn-secondary:hover {
-        background-color: #113d30;
-        border-color: #267058;
-        color: #ffffff;
+        background-color: rgba(102, 220, 138, 0.14);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+        font-weight: 500;
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+      .btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .hero-backdrop {
+        background-image:
+          radial-gradient(circle at 18% 28%, rgba(102, 220, 138, 0.08) 0, transparent 45%),
+          radial-gradient(circle at 82% 16%, rgba(102, 220, 138, 0.05) 0, transparent 42%);
+      }
+
+      .brand-input {
+        background-color: var(--recessed);
+        border: 1px solid var(--line-strong);
+        color: var(--ink);
+        transition: border-color 0.15s ease;
+      }
+      .brand-input:focus {
+        outline: none;
+        border-color: var(--accent);
       }
     </style>
   </head>
 
   <body
-    class="bg-[#041510] text-slate-100 font-sans antialiased selection:bg-emerald-600 selection:text-white min-h-screen relative overflow-x-hidden"
+    class="bg-[#030E02] text-[#F2F7F6] font-sans antialiased selection:bg-[#66DC8A] selection:text-[#030E02] min-h-screen relative overflow-x-hidden"
   >
     <!-- ===================================================================== -->
     <!-- SITE CONFIGURATION (EDIT THIS SECTION TO CONTROL DEMO POPUP & SHEET)  -->
@@ -117,75 +235,82 @@
     </script>
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-40 clean-nav border-b border-[#144536]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-18 py-4">
-          <!-- Brand Logo -->
-          <a href="#" class="flex items-center gap-3">
-            <div
-              class="w-10 h-10 rounded-lg bg-[#0b2d23] border border-[#1f614c] flex items-center justify-center"
-            >
-              <span class="font-mono font-bold text-emerald-400 text-lg"
-                >E</span
-              >
-            </div>
+    <nav class="sticky top-0 z-40 brand-nav">
+      <div class="pointer-events-none select-none absolute right-4 sm:right-12 top-8 sm:top-10 -z-0">
+        <svg viewBox="0 0 1432 1490" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-[360px] h-[375px] sm:w-[440px] sm:h-[458px]" style="opacity: 0.06;" aria-label="Efficentrix Group Logo">
+  <path d="M 85.2 703.5 A 636.0 636.0 0 0 1 705.0 156.1" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1070.6 264.7 A 636.0 636.0 0 0 1 1274.5 1094.5" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1097.8 1299.9 A 636.0 636.0 0 0 1 160.9 1104.2" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="705" cy="157" r="132" fill="#66DC8A"/>
+  <circle cx="1274" cy="1095" r="132" fill="#66DC8A"/>
+  <circle cx="161" cy="1104" r="132" fill="#66DC8A"/>
+</svg>
+      </div>
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+        <div class="flex items-center justify-between py-4">
+          <!-- Brand Logo (Signal Green Three-Node Broken Orbit Mark + Wordmark) -->
+          <a href="#" class="flex items-center gap-3.5 group">
+            <svg viewBox="0 0 1432 1490" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-11 h-11 shrink-0"  aria-label="Efficentrix Group Logo">
+  <path d="M 85.2 703.5 A 636.0 636.0 0 0 1 705.0 156.1" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1070.6 264.7 A 636.0 636.0 0 0 1 1274.5 1094.5" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1097.8 1299.9 A 636.0 636.0 0 0 1 160.9 1104.2" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="705" cy="157" r="132" fill="#66DC8A"/>
+  <circle cx="1274" cy="1095" r="132" fill="#66DC8A"/>
+  <circle cx="161" cy="1104" r="132" fill="#66DC8A"/>
+</svg>
             <div>
               <div
-                class="text-xl font-bold tracking-tight text-white flex items-center gap-2"
+                class="font-sans font-semibold text-base sm:text-[17px] tracking-[0.14em] uppercase text-[#F2F7F6] leading-none"
               >
-                <span>Efficentrix</span>
+                EFFICENTRIX
               </div>
               <span
-                class="block text-[10px] font-mono tracking-widest text-emerald-300/80 uppercase -mt-0.5"
-                >Applied AI Engineering</span
+                class="block font-mono text-[10px] tracking-[0.14em] text-[#7C8C89] uppercase mt-1"
+                >GROUP · APPLIED AI</span
               >
             </div>
           </a>
 
           <!-- Desktop Navigation Links -->
           <div
-            class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300"
+            class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-[0.08em] text-[#C4CFCB]"
           >
-            <a href="#courses" class="hover:text-emerald-300 transition-colors"
+            <a href="#courses" class="hover:text-[#66DC8A] transition-colors"
               >Programs</a
             >
             <a
               href="#curriculum"
-              class="hover:text-emerald-300 transition-colors"
-              >90h vs 60h Syllabus</a
+              class="hover:text-[#66DC8A] transition-colors"
+              >Syllabus</a
             >
             <a
               href="#comparison"
-              class="hover:text-emerald-300 transition-colors"
+              class="hover:text-[#66DC8A] transition-colors"
               >Comparison</a
             >
             <a
               href="#capstones"
-              class="hover:text-emerald-300 transition-colors"
+              class="hover:text-[#66DC8A] transition-colors"
               >Capstones</a
             >
-            <a href="#faq" class="hover:text-emerald-300 transition-colors"
+            <a href="#faq" class="hover:text-[#66DC8A] transition-colors"
               >FAQ</a
             >
           </div>
 
-          <!-- Basic Clean CTA Buttons -->
+          <!-- Clean Brand Buttons -->
           <div class="flex items-center gap-2.5">
             <a
               href="#curriculum"
-              class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium btn-secondary"
+              class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-mono tracking-wide btn-outline"
             >
-              <i
-                data-lucide="book-open"
-                class="w-3.5 h-3.5 text-emerald-400"
-              ></i>
-              <span>View Syllabus</span>
+              <span>Syllabus</span>
             </a>
             <button
               onclick="openEnrollmentModal('General Cohort Enquiry')"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-semibold text-xs sm:text-sm btn-primary"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary"
             >
-              <span>Enquire Now</span>
+              <span>Enquire</span>
             </button>
           </div>
         </div>
@@ -193,496 +318,384 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-14 pb-20 md:pt-20 md:pb-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <!-- Top Admissions Pill -->
-        <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#08221a] border border-[#144536] mb-6"
-        >
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <header class="relative pt-16 pb-20 md:pt-24 md:pb-24 brand-section hero-backdrop">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Top Terminal Status Line -->
+        <div class="mb-8">
           <span
-            class="text-xs font-mono font-medium text-emerald-200 tracking-wide"
+            class="inline-block font-mono text-xs sm:text-[13px] bg-[#0A1D0C] text-[#66DC8A] border border-[#66DC8A] px-3.5 py-1.5 rounded-[2px]"
           >
-            EFFICENTRIX COHORTS • LIVE MENTORSHIP & INDUSTRY CURRICULUM
+            efficentrix@ai-hub:~$ initializing applied generative &amp; agentic cohorts
           </span>
         </div>
 
-        <!-- Headline -->
-        <h1
-          class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.15]"
-        >
-          Master Generative AI & Autonomous <br class="hidden sm:block" />
-          <span class="text-emerald-400">
-            Agentic Systems with Efficentrix
-          </span>
-        </h1>
+        <!-- Editorial Two-Column Hero Grid -->
+        <div class="grid lg:grid-cols-[1.55fr_1fr] gap-10 lg:gap-12 items-end">
+          <div>
+            <h1
+              class="font-display text-4xl sm:text-6xl lg:text-[64px] leading-[1.06] text-[#F2F7F6]"
+            >
+              Master Generative AI &amp; <span class="text-[#66DC8A] italic">streamlined</span> agentic systems.
+            </h1>
+            <p
+              class="mt-6 text-base sm:text-[17px] text-[#D4DEDB] max-w-2xl leading-relaxed"
+            >
+              Stop stitching together fragile wrapper scripts. Master self-attention transformers, state-managed tool loops, production RAG pipelines, and enterprise-grade LLMOps under one connected engineering hub.
+            </p>
 
-        <p
-          class="mt-6 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed"
-        >
-          Stop relying on superficial wrapper scripts. Master self-attention
-          transformers, state-managed tool loops, production RAG pipelines, and
-          enterprise-grade LLMOps with India's most rigorous applied AI
-          bootcamps.
-        </p>
+            <!-- Hero Buttons -->
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#courses"
+                class="px-6 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary inline-flex items-center gap-2"
+              >
+                <span>Explore Programs</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+              </a>
+              <a
+                href="#comparison"
+                class="px-6 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-secondary inline-flex items-center gap-2"
+              >
+                <span>Compare 90h vs 60h</span>
+              </a>
+            </div>
+          </div>
 
-        <!-- Value Props Stat Cards (No Pricing) -->
-        <div
-          class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-        >
-          <div class="p-4 rounded-xl clean-card text-center">
-            <div
-              class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono"
-            >
-              90h & 60h
+          <!-- Right Editorial Meta Column -->
+          <div class="border-l border-[rgba(242,247,246,0.18)] pl-6 space-y-5">
+            <div>
+              <p class="brand-label">EFFICENTRIX GROUP — COHORT ARCHITECTURE</p>
+              <p class="text-sm text-[#7C8C89] mt-1.5">
+                Live mentorship · Production RAG · Multi-agent orchestration · LLMOps observability.
+              </p>
             </div>
-            <div
-              class="text-[11px] text-slate-300 mt-1 uppercase tracking-wider font-semibold"
-            >
-              Structured Programs
-            </div>
-          </div>
-          <div class="p-4 rounded-xl clean-card text-center">
-            <div
-              class="text-2xl sm:text-3xl font-bold text-emerald-300 font-mono"
-            >
-              Live Cohort
-            </div>
-            <div
-              class="text-[11px] text-slate-300 mt-1 uppercase tracking-wider font-semibold"
-            >
-              Mentor-Led Training
-            </div>
-          </div>
-          <div class="p-4 rounded-xl clean-card text-center">
-            <div
-              class="text-2xl sm:text-3xl font-bold text-emerald-300 font-mono"
-            >
-              2 Tracks
-            </div>
-            <div
-              class="text-[11px] text-slate-300 mt-1 uppercase tracking-wider font-semibold"
-            >
-              Foundational & Pro
-            </div>
-          </div>
-          <div class="p-4 rounded-xl clean-card text-center">
-            <div
-              class="text-2xl sm:text-3xl font-bold text-emerald-400 font-mono"
-            >
-              100% Practical
-            </div>
-            <div
-              class="text-[11px] text-slate-300 mt-1 uppercase tracking-wider font-semibold"
-            >
-              Architecture & Code
-            </div>
-          </div>
-        </div>
 
-        <!-- Basic Hero Buttons -->
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-          <a
-            href="#courses"
-            class="px-6 py-3 rounded-lg font-semibold text-sm btn-primary inline-flex items-center gap-2"
-          >
-            <span>Explore Programs</span>
-            <i data-lucide="chevron-down" class="w-4 h-4"></i>
-          </a>
-          <a
-            href="#comparison"
-            class="px-6 py-3 rounded-lg font-medium text-sm btn-secondary inline-flex items-center gap-2"
-          >
-            <i data-lucide="columns" class="w-4 h-4 text-emerald-400"></i>
-            <span>Compare Track Differences</span>
-          </a>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 brand-card">
+                <div class="font-mono text-lg font-medium text-[#66DC8A]">90h &amp; 60h</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#7C8C89] mt-0.5">
+                  Two Focused Tracks
+                </div>
+              </div>
+              <div class="p-3.5 brand-card">
+                <div class="font-mono text-lg font-medium text-[#F2F7F6]">100% Code</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#7C8C89] mt-0.5">
+                  Architecture &amp; Labs
+                </div>
+              </div>
+              <div class="p-3.5 brand-card">
+                <div class="font-mono text-lg font-medium text-[#F2F7F6]">Live Mentor</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#7C8C89] mt-0.5">
+                  Capped at 25 Seats
+                </div>
+              </div>
+              <div class="p-3.5 brand-card">
+                <div class="font-mono text-lg font-medium text-[#66DC8A]">Production</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.1em] text-[#7C8C89] mt-0.5">
+                  Capstone Defense
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Programs Section (Pricing Removed) -->
-    <section id="courses" class="py-20 bg-[#03110d] border-y border-[#144536]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2
-            class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold"
-          >
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
+    <!-- Programs Section -->
+    <section id="courses" class="py-20 brand-section">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Brand Kit Section Header -->
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-10">
+          <h2 class="text-xs font-mono uppercase tracking-[0.12em] text-[#F2F7F6] font-semibold">
             Training Tracks
           </h2>
-          <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
-            Build Real AI Engineering Competency
+          <span class="brand-tag">§01 / PROGRAMS</span>
+        </div>
+
+        <div class="max-w-2xl mb-12">
+          <p class="font-display text-3xl sm:text-5xl text-[#F2F7F6] leading-tight">
+            One hub, <span class="text-[#66DC8A] italic">engineered</span> for every starting point.
           </p>
-          <p class="mt-3 text-slate-300 text-sm">
-            Choose the learning path tailored to your current engineering
-            background. Submit an enquiry to receive batch schedules and
-            syllabus details.
+          <p class="mt-3 text-sm sm:text-[15px] text-[#C4CFCB]">
+            Select the track aligned with your current programming experience. Submit an enquiry to receive the syllabus brochure and upcoming batch schedule.
           </p>
         </div>
 
         <!-- Programs Grid -->
-        <div class="grid lg:grid-cols-3 gap-7 items-stretch">
+        <div class="grid lg:grid-cols-3 gap-6 items-stretch">
           <!-- CARD 1: Course 1 (90 Hours) -->
-          <div class="rounded-2xl clean-card p-7 flex flex-col justify-between">
+          <div class="brand-card p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
                 <span
-                  class="px-2.5 py-1 rounded bg-[#0b2d23] border border-[#1b5442] text-emerald-300 text-[11px] font-mono font-semibold"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] text-[11px] font-mono uppercase tracking-wider"
                 >
-                  COURSE 1 • 90 HOURS
+                  COURSE 1 · 90 HOURS
                 </span>
-                <span
-                  class="text-xs font-mono text-slate-300 bg-[#041510] px-2.5 py-0.5 rounded border border-[#144536]"
-                >
-                  Beginner → Intermediate
+                <span class="text-[11px] font-mono text-[#7C8C89]">
+                  Beginner → Interm.
                 </span>
               </div>
 
-              <h3 class="text-xl font-bold text-white tracking-tight">
+              <h3 class="font-display text-2xl sm:text-[26px] text-[#F2F7F6] leading-snug">
                 Generative AI Application Development
               </h3>
-              <p class="mt-3 text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Complete journey from raw Python basics to intermediate async
-                programming, prompt architectures, RAG pipelines, and agentic
-                workflows with clean browser user interfaces.
+              <p class="mt-3 text-[#C4CFCB] text-xs sm:text-sm leading-relaxed">
+                Complete path from Python fundamentals to intermediate async programming, prompt architectures, RAG pipelines, and agentic workflows with browser user interfaces.
               </p>
 
               <!-- Target Profile -->
-              <div
-                class="mt-5 p-3.5 rounded-lg bg-[#041510] border border-[#144536] text-xs"
-              >
-                <span
-                  class="font-mono text-emerald-400 font-semibold block mb-0.5"
-                  >Learner Profile:</span
+              <div class="mt-5 p-3.5 brand-recessed text-xs">
+                <span class="font-mono text-[#66DC8A] uppercase tracking-wider text-[10px] block mb-1"
+                  >Learner Profile</span
                 >
-                <span class="text-slate-300"
-                  >Students, fresh graduates, or programmers transitioning into
-                  AI who require comprehensive end-to-end Python foundation
-                  first.</span
+                <span class="text-[#D4DEDB]"
+                  >Students, graduates, and programmers transitioning into AI who need a structured end-to-end Python foundation first.</span
                 >
               </div>
 
               <!-- Hour Breakdown Chips -->
-              <div class="mt-5 space-y-1.5">
-                <div
-                  class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold"
-                >
-                  Curriculum Breakdown:
+              <div class="mt-5 space-y-2">
+                <div class="font-mono text-[10px] text-[#7C8C89] uppercase tracking-[0.12em]">
+                  Module Allocation
                 </div>
-                <div
-                  class="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-slate-200"
-                >
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
-                    <span>M1: Python Basics</span>
-                    <span class="text-emerald-400 font-bold">20h</span>
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-[#D4DEDB]">
+                  <div class="p-2 brand-recessed flex justify-between">
+                    <span>M1: Python</span>
+                    <span class="text-[#66DC8A]">20h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
-                    <span>M2: Interm. Python</span>
-                    <span class="text-emerald-400 font-bold">12h</span>
+                  <div class="p-2 brand-recessed flex justify-between">
+                    <span>M2: Async/OOP</span>
+                    <span class="text-[#66DC8A]">12h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
-                    <span>M3: Prompt Eng.</span>
-                    <span class="text-emerald-400 font-bold">7h</span>
+                  <div class="p-2 brand-recessed flex justify-between">
+                    <span>M3: Prompts</span>
+                    <span class="text-[#66DC8A]">7h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M4: GenAI Apps</span>
-                    <span class="text-emerald-400 font-bold">20h</span>
+                    <span class="text-[#66DC8A]">20h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M5: Agentic AI</span>
-                    <span class="text-emerald-400 font-bold">16h</span>
+                    <span class="text-[#66DC8A]">16h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M6: Capstone</span>
-                    <span class="text-emerald-400 font-bold">15h</span>
+                    <span class="text-[#66DC8A]">15h</span>
                   </div>
                 </div>
               </div>
 
               <!-- Highlights -->
-              <ul class="mt-6 space-y-2 text-xs text-slate-300">
+              <ul class="mt-6 space-y-2 text-xs text-[#C4CFCB] border-t border-[rgba(242,247,246,0.10)] pt-4">
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>32 Hours of Python:</strong> Syntax, OOP models,
-                    generators, APIs, and Asyncio.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">32 Hours of Python:</strong> Syntax, OOP models, generators, APIs, and Asyncio.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>Production RAG:</strong> Chunking, vector stores,
-                    embeddings, and context assembly.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">Production RAG:</strong> Chunking, vector stores, embeddings, and context assembly.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>Streamlit / Gradio UI:</strong> Ship polished
-                    browser UIs for your AI apps.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">Streamlit / Gradio UI:</strong> Ship working browser interfaces for your AI apps.</span>
                 </li>
               </ul>
             </div>
 
-            <!-- Action Buttons (No Price) -->
-            <div class="mt-8 pt-5 border-t border-[#144536] space-y-2">
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-5 border-t border-[rgba(242,247,246,0.10)] space-y-2">
               <button
                 onclick="
                   openEnrollmentModal(
                     'Course 1: Generative AI Application Development (90h)',
                   )
                 "
-                class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm btn-primary text-center"
+                class="w-full py-2.5 px-4 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary text-center"
               >
                 Enquire for Course 1 (90h)
               </button>
               <button
                 onclick="selectCurriculumTab('c1')"
-                class="w-full py-2 px-3 rounded-lg font-medium text-xs btn-secondary text-center"
+                class="w-full py-2 px-3 rounded-[2px] text-xs font-mono btn-outline text-center"
               >
-                Review 90h Syllabus
+                Inspect 90h Syllabus
               </button>
             </div>
           </div>
 
           <!-- CARD 2: Course 2 (60 Hours) -->
-          <div class="rounded-2xl clean-card p-7 flex flex-col justify-between">
+          <div class="brand-card-accent p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
                 <span
-                  class="px-2.5 py-1 rounded bg-[#0b2d23] border border-[#1b5442] text-emerald-300 text-[11px] font-mono font-semibold"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] text-[11px] font-mono uppercase tracking-wider"
                 >
-                  COURSE 2 • 60 HOURS
+                  COURSE 2 · 60 HOURS
                 </span>
                 <span
-                  class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-mono font-semibold"
+                  class="px-2 py-0.5 bg-[#66DC8A] text-[#030E02] text-[10px] font-mono font-semibold uppercase tracking-wider"
                 >
                   PRO LEVEL
                 </span>
               </div>
 
-              <h3 class="text-xl font-bold text-white tracking-tight">
-                Generative AI & Agentic AI Engineering
+              <h3 class="font-display text-2xl sm:text-[26px] text-[#F2F7F6] leading-snug">
+                Generative AI &amp; Agentic AI Engineering
               </h3>
-              <p class="mt-3 text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Engineered exclusively for working developers. Bypasses
-                introductory Python to dive into supervisor multi-agent
-                frameworks, token observability, guardrails, and production
-                LLMOps.
+              <p class="mt-3 text-[#C4CFCB] text-xs sm:text-sm leading-relaxed">
+                Built for working developers. Skips introductory Python to focus on supervisor multi-agent graphs, token observability, guardrails, and production LLMOps.
               </p>
 
               <!-- Target Profile -->
-              <div
-                class="mt-5 p-3.5 rounded-lg bg-[#041510] border border-[#144536] text-xs"
-              >
-                <span
-                  class="font-mono text-emerald-400 font-semibold block mb-0.5"
-                  >Learner Profile:</span
+              <div class="mt-5 p-3.5 brand-recessed text-xs">
+                <span class="font-mono text-[#66DC8A] uppercase tracking-wider text-[10px] block mb-1"
+                  >Learner Profile</span
                 >
-                <span class="text-slate-300"
-                  >Software engineers, backend developers, and tech leads who
-                  want to build, observe, and deploy resilient GenAI services in
-                  production.</span
+                <span class="text-[#D4DEDB]"
+                  >Software engineers, backend developers, and tech leads building, evaluating, and deploying resilient GenAI services in production.</span
                 >
               </div>
 
               <!-- Hour Breakdown Chips -->
-              <div class="mt-5 space-y-1.5">
-                <div
-                  class="text-[11px] font-mono text-slate-400 uppercase tracking-wider font-semibold"
-                >
-                  Curriculum Breakdown:
+              <div class="mt-5 space-y-2">
+                <div class="font-mono text-[10px] text-[#7C8C89] uppercase tracking-[0.12em]">
+                  Module Allocation
                 </div>
-                <div
-                  class="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-slate-200"
-                >
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono text-[#D4DEDB]">
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M1: GenAI Python</span>
-                    <span class="text-emerald-400 font-bold">5h</span>
+                    <span class="text-[#66DC8A]">5h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M2: Prompt Opt.</span>
-                    <span class="text-emerald-400 font-bold">6h</span>
+                    <span class="text-[#66DC8A]">6h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M3: GenAI Eng.</span>
-                    <span class="text-emerald-400 font-bold">15h</span>
+                    <span class="text-[#66DC8A]">15h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M4: Agentic Eng.</span>
-                    <span class="text-emerald-400 font-bold">16h</span>
+                    <span class="text-[#66DC8A]">16h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
-                    <span>M5: LLMOps / Prod</span>
-                    <span class="text-emerald-400 font-bold">6h</span>
+                  <div class="p-2 brand-recessed flex justify-between">
+                    <span>M5: LLMOps</span>
+                    <span class="text-[#66DC8A]">6h</span>
                   </div>
-                  <div
-                    class="p-2 rounded bg-[#041510] border border-[#144536] flex justify-between"
-                  >
+                  <div class="p-2 brand-recessed flex justify-between">
                     <span>M6: Capstone</span>
-                    <span class="text-emerald-400 font-bold">12h</span>
+                    <span class="text-[#66DC8A]">12h</span>
                   </div>
                 </div>
               </div>
 
               <!-- Highlights -->
-              <ul class="mt-6 space-y-2 text-xs text-slate-300">
+              <ul class="mt-6 space-y-2 text-xs text-[#C4CFCB] border-t border-[rgba(242,247,246,0.10)] pt-4">
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>Multi-Agent Architecture:</strong> Supervisors,
-                    task decomposition, memory, and reflection.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">Multi-Agent Architecture:</strong> Supervisors, task decomposition, memory, and reflection.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>Dedicated LLMOps (6h):</strong> Distributed request
-                    tracing, per-user token cost, and guardrails.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">Dedicated LLMOps (6h):</strong> Distributed tracing, per-user token budgets, and guardrails.</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <i
-                    data-lucide="check"
-                    class="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5"
-                  ></i>
-                  <span
-                    ><strong>Production Deployment:</strong> Dockerized backend
-                    APIs and vector index scaling.</span
-                  >
+                  <span class="text-[#66DC8A] font-mono">—</span>
+                  <span><strong class="text-[#F2F7F6]">Production Deployment:</strong> Dockerized backend APIs and hybrid vector search.</span>
                 </li>
               </ul>
             </div>
 
-            <!-- Action Buttons (No Price) -->
-            <div class="mt-8 pt-5 border-t border-[#144536] space-y-2">
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-5 border-t border-[rgba(242,247,246,0.10)] space-y-2">
               <button
                 onclick="
                   openEnrollmentModal(
                     'Course 2: Generative AI & Agentic AI Engineering (60h)',
                   )
                 "
-                class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm btn-primary text-center"
+                class="w-full py-2.5 px-4 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary text-center"
               >
                 Enquire for Course 2 (60h)
               </button>
               <button
                 onclick="selectCurriculumTab('c2')"
-                class="w-full py-2 px-3 rounded-lg font-medium text-xs btn-secondary text-center"
+                class="w-full py-2 px-3 rounded-[2px] text-xs font-mono btn-outline text-center"
               >
-                Review 60h Syllabus
+                Inspect 60h Syllabus
               </button>
             </div>
           </div>
 
           <!-- CARD 3: Complete Efficentrix All-In-One Pass -->
-          <div class="rounded-2xl clean-card p-7 flex flex-col justify-between">
+          <div class="brand-card p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 mb-5">
                 <span
-                  class="px-2.5 py-1 rounded bg-[#0b2d23] border border-[#1b5442] text-emerald-300 text-[11px] font-mono font-semibold"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] text-[11px] font-mono uppercase tracking-wider"
                 >
-                  ALL-ACCESS BUNDLE • 150 HOURS
+                  BUNDLE · 150 HOURS
                 </span>
-                <span
-                  class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-mono font-semibold"
-                >
-                  COMPLETE PATH
+                <span class="text-[11px] font-mono text-[#7C8C89]">
+                  Complete Path
                 </span>
               </div>
 
-              <h3 class="text-xl font-bold text-white tracking-tight">
+              <h3 class="font-display text-2xl sm:text-[26px] text-[#F2F7F6] leading-snug">
                 Efficentrix Complete Master Pass
               </h3>
-              <p class="mt-3 text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Gain access to both tracks (Course 1 + Course 2). Master coding
-                and UI apps first, then dive directly into enterprise production
-                deployment and LLMOps.
+              <p class="mt-3 text-[#C4CFCB] text-xs sm:text-sm leading-relaxed">
+                Full access to both tracks (Course 1 + Course 2). Build core Python and UI apps first, then move directly into enterprise deployment and LLMOps.
               </p>
 
-              <div
-                class="mt-5 p-3.5 rounded-lg bg-[#041510] border border-[#144536] text-xs space-y-2"
-              >
-                <div class="flex items-center gap-2 text-emerald-300 font-mono">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <div class="mt-5 p-3.5 brand-recessed text-xs space-y-2 font-mono">
+                <div class="flex items-center gap-2 text-[#66DC8A]">
+                  <span>+</span>
                   <span>Course 1: 90h App Development</span>
                 </div>
-                <div class="flex items-center gap-2 text-emerald-300 font-mono">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <div class="flex items-center gap-2 text-[#66DC8A]">
+                  <span>+</span>
                   <span>Course 2: 60h Pro AI Engineering</span>
                 </div>
-                <div class="flex items-center gap-2 text-emerald-300 font-mono">
-                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                  <span>2 Capstone Projects + Dual Certification</span>
+                <div class="flex items-center gap-2 text-[#F2F7F6]">
+                  <span>+</span>
+                  <span>2 Capstones + Dual Certification</span>
                 </div>
               </div>
 
-              <div class="mt-6 space-y-2.5 text-xs text-slate-300">
-                <div
-                  class="p-3 rounded-lg bg-[#041510] border border-[#144536] text-slate-300"
+              <div class="mt-6 text-xs text-[#C4CFCB] border-t border-[rgba(242,247,246,0.10)] pt-4">
+                <span class="font-mono text-[#66DC8A] uppercase tracking-wider text-[10px] block mb-1"
+                  >Complete Career Track</span
                 >
-                  <strong class="text-emerald-400 block mb-0.5"
-                    >Complete Career Transformation:</strong
-                  >
-                  Ideal for individuals aiming for Senior AI Engineer, Agentic
-                  Solutions Architect, or AI Tech Lead roles.
-                </div>
+                <p class="leading-relaxed">
+                  Designed for engineers targeting Senior AI Engineer, Agentic Solutions Architect, or AI Tech Lead roles across enterprise teams.
+                </p>
               </div>
             </div>
 
-            <!-- Action Buttons (No Price) -->
-            <div class="mt-8 pt-5 border-t border-[#144536] space-y-2">
+            <!-- Action Buttons -->
+            <div class="mt-8 pt-5 border-t border-[rgba(242,247,246,0.10)] space-y-2">
               <button
                 onclick="
                   openEnrollmentModal(
                     'Efficentrix Complete Master Pass (Course 1 + 2)',
                   )
                 "
-                class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm btn-primary text-center"
+                class="w-full py-2.5 px-4 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary text-center"
               >
                 Enquire for Master Pass (150h)
               </button>
-              <div
-                class="text-center text-[11px] font-mono text-slate-400 pt-1"
-              >
-                Flexible batch schedules & 1-on-1 mentor support
+              <div class="text-center text-[11px] font-mono text-[#7C8C89] pt-1">
+                Flexible batch schedules &amp; 1-on-1 code reviews
               </div>
             </div>
           </div>
@@ -690,38 +703,45 @@
       </div>
     </section>
 
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
     <!-- Curriculum Section -->
-    <section id="curriculum" class="py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-          <h2
-            class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold"
-          >
-            Interactive Syllabus Explorer
+    <section id="curriculum" class="py-20 brand-section">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Brand Kit Section Header -->
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-10">
+          <h2 class="text-xs font-mono uppercase tracking-[0.12em] text-[#F2F7F6] font-semibold">
+            Syllabus Explorer
           </h2>
-          <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
-            Full Hourly Module Breakdown
+          <span class="brand-tag">§02 / CURRICULUM</span>
+        </div>
+
+        <div class="max-w-2xl mb-10">
+          <p class="font-display text-3xl sm:text-5xl text-[#F2F7F6] leading-tight">
+            Every layer, <span class="text-[#66DC8A] italic">connected</span> hour by hour.
           </p>
-          <p class="mt-3 text-slate-300 text-sm">
-            Select a track below and click any module to inspect learning
-            objectives, teaching order, practical exercises, and outcomes.
+          <p class="mt-3 text-[#C4CFCB] text-sm">
+            Select a track and expand any module to inspect learning objectives, teaching order, and hands-on deliverables.
           </p>
 
-          <!-- Basic Course Switcher Buttons -->
-          <div
-            class="mt-8 inline-flex p-1 rounded-xl bg-[#08221a] border border-[#144536] gap-1"
-          >
+          <!-- Course Switcher Buttons -->
+          <div class="mt-7 inline-flex flex-wrap gap-2">
             <button
               id="tabBtnC1"
               onclick="selectCurriculumTab('c1')"
-              class="px-5 py-2 rounded-lg font-semibold text-xs sm:text-sm btn-primary"
+              class="px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary"
             >
               Course 1: App Development (90h)
             </button>
             <button
               id="tabBtnC2"
               onclick="selectCurriculumTab('c2')"
-              class="px-5 py-2 rounded-lg font-medium text-xs sm:text-sm text-slate-300 hover:text-white"
+              class="px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-outline"
             >
               Course 2: AI Engineering (60h)
             </button>
@@ -729,23 +749,23 @@
         </div>
 
         <!-- COURSE 1 CURRICULUM ACCORDIONS -->
-        <div id="curriculumC1" class="space-y-3.5">
+        <div id="curriculumC1" class="space-y-3">
           <!-- M1 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m1')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M1</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Python Fundamentals
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     8 Topics: Setup, Variables, Conditionals, Loops, Functions,
                     Collections, Strings/Files, Exceptions
                   </p>
@@ -753,25 +773,23 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >20 Hours</span
                 >
                 <i
                   id="icon-c1-m1"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m1"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
                     >Topics 1–4: Setup, Types, Conditions, Loops</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
@@ -792,15 +810,13 @@
                       loop patterns.
                     </li>
                     <li>
-                      <strong>Hands-on:</strong> Personal Intro App, Calculator,
+                      <strong class="text-[#F2F7F6]">Hands-on:</strong> Personal Intro App, Calculator,
                       Number Analysis suite.
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
                     >Topics 5–8: Functions, Collections, Files, Modules</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
@@ -821,7 +837,7 @@
                       requirements.txt.
                     </li>
                     <li>
-                      <strong>Hands-on:</strong> Refactor Student Management
+                      <strong class="text-[#F2F7F6]">Hands-on:</strong> Refactor Student Management
                       into modular multi-file architecture.
                     </li>
                   </ul>
@@ -831,48 +847,46 @@
           </div>
 
           <!-- M2 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m2')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M2</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Intermediate Python
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
-                    6 Topics: OOP, Iterators & Generators, Decorators,
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
+                    6 Topics: OOP, Iterators &amp; Generators, Decorators,
                     Environments, APIs/HTTP/JSON, Asyncio
                   </p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >12 Hours</span
                 >
                 <i
                   id="icon-c1-m2"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m2"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >OOP & Pythonic Mechanics</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >OOP &amp; Pythonic Mechanics</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -881,13 +895,13 @@
                     </li>
                     <li>
                       Build AI Domain Model:
-                      <code class="text-emerald-300">User</code>,
-                      <code class="text-emerald-300">Conversation</code>,
-                      <code class="text-emerald-300">Message</code>,
-                      <code class="text-emerald-300">Document</code>.
+                      <code class="text-[#66DC8A]">User</code>,
+                      <code class="text-[#66DC8A]">Conversation</code>,
+                      <code class="text-[#66DC8A]">Message</code>,
+                      <code class="text-[#66DC8A]">Document</code>.
                     </li>
                     <li>
-                      Generators, <code class="text-emerald-300">yield</code>,
+                      Generators, <code class="text-[#66DC8A]">yield</code>,
                       and memory-efficient streaming text processors.
                     </li>
                     <li>
@@ -896,17 +910,15 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >APIs & Concurrency</span
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >APIs &amp; Concurrency</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
-                      Virtual environments (<code class="text-emerald-300"
+                      Virtual environments (<code class="text-[#66DC8A]"
                         >.venv</code
-                      >), <code class="text-emerald-300">.env</code>, secure API
+                      >), <code class="text-[#66DC8A]">.env</code>, secure API
                       key handling.
                     </li>
                     <li>
@@ -915,7 +927,7 @@
                     </li>
                     <li>
                       Asynchronous Python:
-                      <code class="text-emerald-300">async/await</code>,
+                      <code class="text-[#66DC8A]">async/await</code>,
                       coroutines, and asyncio.
                     </li>
                     <li>
@@ -929,48 +941,46 @@
           </div>
 
           <!-- M3 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m3')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M3</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Prompt Engineering
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
-                    4 Topics: LLMs & Prompting, Prompt Structure, Context &
-                    Few-Shot, Structured Output & Evaluation
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
+                    4 Topics: LLMs &amp; Prompting, Prompt Structure, Context &amp;
+                    Few-Shot, Structured Output &amp; Evaluation
                   </p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >7 Hours</span
                 >
                 <i
                   id="icon-c1-m3"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m3"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Foundations & Frameworks</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Foundations &amp; Frameworks</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -983,7 +993,7 @@
                     </li>
                     <li>
                       The 5-Pillar Prompt Framework:
-                      <code class="text-emerald-300"
+                      <code class="text-[#66DC8A]"
                         >ROLE → TASK → CONTEXT → CONSTRAINTS → FORMAT</code
                       >.
                     </li>
@@ -993,11 +1003,9 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Few-Shot & Schema Extraction</span
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Few-Shot &amp; Schema Extraction</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1012,7 +1020,7 @@
                       and hallucination checks.
                     </li>
                     <li>
-                      <strong>Hands-on:</strong> Structured resume/job
+                      <strong class="text-[#F2F7F6]">Hands-on:</strong> Structured resume/job
                       description information extractor.
                     </li>
                   </ul>
@@ -1022,21 +1030,21 @@
           </div>
 
           <!-- M4 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m4')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M4</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Generative AI Application Development
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     10 Topics: Transformers, APIs, Architecture, State,
                     Validation, Tools, Embeddings, RAG, Web UI
                   </p>
@@ -1044,33 +1052,31 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >20 Hours</span
                 >
                 <i
                   id="icon-c1-m4"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m4"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div
-                class="p-4 rounded-lg bg-[#08221a] border border-[#144536] text-xs text-slate-300 space-y-2"
-              >
+              <div class="p-4 brand-card text-xs text-[#D4DEDB] space-y-2">
                 <p>
-                  <strong class="text-emerald-400"
+                  <strong class="text-[#66DC8A] font-mono uppercase text-[11px]"
                     >Progression from simple API calls to complete
                     architectures:</strong
                   >
                 </p>
                 <div class="grid md:grid-cols-2 gap-3 mt-2">
-                  <div class="space-y-1">
+                  <div class="space-y-1.5">
                     <div>
-                      • Transformer self-attention intuition & autoregressive
+                      • Transformer self-attention intuition &amp; autoregressive
                       next-token prediction.
                     </div>
                     <div>
@@ -1086,13 +1092,13 @@
                       bulletproof responses.
                     </div>
                   </div>
-                  <div class="space-y-1">
+                  <div class="space-y-1.5">
                     <div>
                       • Tool/Function Calling: Equipping models with calculator
                       and database tools.
                     </div>
                     <div>
-                      • Semantic Embeddings & Cosine Similarity search using
+                      • Semantic Embeddings &amp; Cosine Similarity search using
                       Vector DBs.
                     </div>
                     <div>
@@ -1101,7 +1107,7 @@
                     </div>
                     <div>
                       • Frontend Delivery: Building interactive browser
-                      applications via Streamlit & Gradio.
+                      applications via Streamlit &amp; Gradio.
                     </div>
                   </div>
                 </div>
@@ -1110,19 +1116,19 @@
           </div>
 
           <!-- M5 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m5')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M5</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">Agentic AI</h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">Agentic AI</h4>
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     8 Topics: Autonomous Loops, Agents vs Workflows, Tool
                     Registries, State, Planning, Memory
                   </p>
@@ -1130,31 +1136,29 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >16 Hours</span
                 >
                 <i
                   id="icon-c1-m5"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m5"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >The Agent Loop & State Control</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >The Agent Loop &amp; State Control</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
                       Autonomous execution control loop:
-                      <code class="text-emerald-300"
+                      <code class="text-[#66DC8A]"
                         >Goal → Observe → Decide → Act</code
                       >.
                     </li>
@@ -1172,11 +1176,9 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Planning & Agent Memory</span
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Planning &amp; Agent Memory</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1202,52 +1204,50 @@
           </div>
 
           <!-- M6 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c1-m6')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M6</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Full GenAI Capstone Project
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     7 Stages: Problem Specs, Clean Setup, Core LLM,
-                    RAG/Tools/Agent, UI, Testing & Final Demo
+                    RAG/Tools/Agent, UI, Testing &amp; Final Demo
                   </p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >15 Hours</span
                 >
                 <i
                   id="icon-c1-m6"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c1-m6"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div
-                class="p-4 rounded-lg bg-[#08221a] border border-[#144536] text-xs text-slate-300"
-              >
-                <p class="text-white font-semibold mb-1">
-                  Capstone Deliverable:
+              <div class="p-4 brand-card text-xs text-[#D4DEDB]">
+                <p class="text-[#66DC8A] font-mono uppercase text-[11px] mb-1">
+                  Capstone Deliverable
                 </p>
                 <p>
                   Architect and code a complete, standalone GenAI product (such
                   as an
-                  <em>AI Study Assistant with RAG & Quiz Generation Tool</em>,
+                  <em>AI Study Assistant with RAG &amp; Quiz Generation Tool</em>,
                   or an <em>Autonomous Project Mentor Agent</em>). You will
                   deliver clean GitHub repository structure, environment
                   specifications, modular code, Streamlit UI, comprehensive test
@@ -1259,23 +1259,23 @@
         </div>
 
         <!-- COURSE 2 CURRICULUM ACCORDIONS -->
-        <div id="curriculumC2" class="space-y-3.5 hidden">
+        <div id="curriculumC2" class="space-y-3 hidden">
           <!-- M1 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m1')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M1</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Python for GenAI (Accelerated Track)
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     5 Topics: High-Level Types, OOP Service Design, Custom
                     Exceptions, Asyncio Concurrency
                   </p>
@@ -1283,38 +1283,36 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >5 Hours</span
                 >
                 <i
                   id="icon-c2-m1"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m1"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >GenAI OOP & Strong Typing</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >GenAI OOP &amp; Strong Typing</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
                       Explicit typing:
-                      <code class="text-emerald-300">documents: list[str]</code
+                      <code class="text-[#66DC8A]">documents: list[str]</code
                       >, metadata dictionaries.
                     </li>
                     <li>
                       Clean service composition:
-                      <code class="text-emerald-300">LLMService</code>,
-                      <code class="text-emerald-300">EmbeddingService</code>,
-                      <code class="text-emerald-300">RetrievalService</code>.
+                      <code class="text-[#66DC8A]">LLMService</code>,
+                      <code class="text-[#66DC8A]">EmbeddingService</code>,
+                      <code class="text-[#66DC8A]">RetrievalService</code>.
                     </li>
                     <li>
                       Config management, secrets handling, and environment
@@ -1322,10 +1320,8 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
                     >Async Application Patterns</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
@@ -1344,21 +1340,21 @@
           </div>
 
           <!-- M2 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m2')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M2</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
-                    Prompt Engineering & Optimization
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
+                    Prompt Engineering &amp; Optimization
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     4 Topics: Prompt Architecture, Few-Shot Tuning, Schema
                     Contracts, Dataset Regression Testing
                   </p>
@@ -1366,27 +1362,25 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >6 Hours</span
                 >
                 <i
                   id="icon-c2-m2"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m2"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div
-                class="p-4 rounded-lg bg-[#08221a] border border-[#144536] text-xs text-slate-300"
-              >
-                <span class="font-bold text-emerald-400 font-mono"
-                  >Prompts as Versioned Software Artifacts:</span
+              <div class="p-4 brand-card text-xs text-[#D4DEDB]">
+                <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                  >Prompts as Versioned Software Artifacts</span
                 >
-                <p class="mt-1 leading-relaxed">
+                <p class="mt-1.5 leading-relaxed">
                   Treat prompts with the same rigor as source code. Learn to
                   construct evaluation datasets, track regression rates across
                   model updates, benchmark format compliance, and implement
@@ -1397,48 +1391,46 @@
           </div>
 
           <!-- M3 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m3')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M3</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Production GenAI Engineering
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     8 Topics: Selection Frameworks, Provider Adapters, Streaming
-                    UX, Advanced RAG & Reranking
+                    UX, Advanced RAG &amp; Reranking
                   </p>
                 </div>
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >15 Hours</span
                 >
                 <i
                   id="icon-c2-m3"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m3"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Architecture & Streaming</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Architecture &amp; Streaming</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1455,10 +1447,8 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
                     >Advanced Production RAG</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
@@ -1481,21 +1471,21 @@
           </div>
 
           <!-- M4 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m4')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M4</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
                     Agentic AI Engineering
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     8 Topics: Graph Orchestration, ReAct, Supervisor Systems,
                     Checkpointing, Dynamic Planning
                   </p>
@@ -1503,26 +1493,24 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >16 Hours</span
                 >
                 <i
                   id="icon-c2-m4"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m4"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >State Machines & Orchestration</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >State Machines &amp; Orchestration</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1539,11 +1527,9 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Multi-Agent Systems & Guardrails</span
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Multi-Agent Systems &amp; Guardrails</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1565,21 +1551,21 @@
           </div>
 
           <!-- M5 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m5')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M5</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
-                    LLMOps, Security & Production
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
+                    LLMOps, Security &amp; Production
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     6 Topics: Token Accounting, Request Tracing, Injection
                     Defenses, Deployment Topology
                   </p>
@@ -1587,26 +1573,24 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >6 Hours</span
                 >
                 <i
                   id="icon-c2-m5"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m5"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div class="grid md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Cost & Observability</span
+              <div class="grid md:grid-cols-2 gap-4 text-xs text-[#D4DEDB]">
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Cost &amp; Observability</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1623,11 +1607,9 @@
                     </li>
                   </ul>
                 </div>
-                <div
-                  class="p-4 rounded-lg bg-[#08221a] border border-[#144536]"
-                >
-                  <span class="font-bold text-emerald-400 font-mono"
-                    >Security & Deployment</span
+                <div class="p-4 brand-card">
+                  <span class="font-mono text-[#66DC8A] uppercase text-[11px]"
+                    >Security &amp; Deployment</span
                   >
                   <ul class="list-disc list-inside mt-2 space-y-1.5">
                     <li>
@@ -1645,21 +1627,21 @@
           </div>
 
           <!-- M6 -->
-          <div class="rounded-xl clean-card overflow-hidden">
+          <div class="brand-card overflow-hidden">
             <button
               onclick="toggleAccordion('c2-m6')"
-              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#0b2d23] transition-colors"
+              class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#05130E] transition-colors"
             >
               <div class="flex items-center gap-4">
                 <span
-                  class="w-9 h-9 rounded-lg bg-[#041510] border border-[#1b5442] text-emerald-400 font-mono font-bold flex items-center justify-center text-sm"
+                  class="px-2.5 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] font-mono text-xs"
                   >M6</span
                 >
                 <div>
-                  <h4 class="text-base font-bold text-white">
-                    Professional Capstone & Production Deployment
+                  <h4 class="text-base font-semibold text-[#F2F7F6]">
+                    Professional Capstone &amp; Production Deployment
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">
+                  <p class="text-xs text-[#7C8C89] mt-0.5">
                     7 Stages: Architecture, Setup, Orchestration, Observability,
                     Deployment, Post-Mortem
                   </p>
@@ -1667,25 +1649,23 @@
               </div>
               <div class="flex items-center gap-3">
                 <span
-                  class="text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#041510] border border-[#144536] text-emerald-400"
+                  class="text-xs font-mono px-2.5 py-1 brand-recessed text-[#66DC8A]"
                   >12 Hours</span
                 >
                 <i
                   id="icon-c2-m6"
                   data-lucide="chevron-down"
-                  class="w-5 h-5 text-slate-400 transition-transform"
+                  class="w-4 h-4 text-[#7C8C89] transition-transform"
                 ></i>
               </div>
             </button>
             <div
               id="body-c2-m6"
-              class="hidden px-6 pb-6 pt-3 border-t border-[#144536] bg-[#041510]"
+              class="hidden px-6 pb-6 pt-4 border-t border-[rgba(242,247,246,0.10)] bg-[#05130E]"
             >
-              <div
-                class="p-4 rounded-lg bg-[#08221a] border border-[#144536] text-xs text-slate-300"
-              >
-                <p class="text-white font-semibold mb-1">
-                  Production Deliverable:
+              <div class="p-4 brand-card text-xs text-[#D4DEDB]">
+                <p class="text-[#66DC8A] font-mono uppercase text-[11px] mb-1">
+                  Production Deliverable
                 </p>
                 <p>
                   Architect, test, and deploy a production-grade Agentic or
@@ -1701,156 +1681,164 @@
       </div>
     </section>
 
-    <!-- Comparison Table (Pricing Removed) -->
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
     <section
       id="comparison"
-      class="py-20 bg-[#03110d] border-t border-[#144536]"
+      class="py-20 brand-section"
     >
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2
-            class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold"
-          >
-            Strategic Comparison
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Brand Kit Section Header -->
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-10">
+          <h2 class="text-xs font-mono uppercase tracking-[0.12em] text-[#F2F7F6] font-semibold">
+            Track Matrix
           </h2>
-          <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
-            Difference Between Course 1 & Course 2
+          <span class="brand-tag">§03 / COMPARISON</span>
+        </div>
+
+        <div class="max-w-3xl mb-12">
+          <p class="font-display text-3xl sm:text-5xl text-[#F2F7F6] leading-tight">
+            Course 1 vs. Course 2 — <span class="text-[#66DC8A] italic">precision</span> fit.
           </p>
-          <p class="mt-3 text-slate-300 text-sm">
-            <strong>The clearest distinction:</strong> Course 1 is a
+          <p class="mt-3 text-[#C4CFCB] text-sm">
+            <strong class="text-[#F2F7F6]">The core distinction:</strong> Course 1 is a
             <em>learning-to-build</em> curriculum. Course 2 is an
             <em>engineering-and-production</em> curriculum.
           </p>
         </div>
 
         <!-- Comparison Matrix Table -->
-        <div class="overflow-x-auto rounded-xl clean-card">
+        <div class="overflow-x-auto brand-card">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr class="border-b border-[#144536] bg-[#061c15]">
+              <tr class="border-b border-[rgba(242,247,246,0.18)] bg-[#05130E]">
                 <th
-                  class="py-4 px-5 font-mono text-slate-300 uppercase tracking-wider font-semibold"
+                  class="py-4 px-5 font-mono text-[#7C8C89] uppercase tracking-[0.1em] text-xs font-medium"
                 >
-                  Area
+                  Layer
                 </th>
                 <th
-                  class="py-4 px-5 font-mono text-emerald-300 uppercase tracking-wider font-bold border-x border-[#144536]"
+                  class="py-4 px-5 font-mono text-[#66DC8A] uppercase tracking-[0.1em] text-xs font-medium border-x border-[rgba(242,247,246,0.10)]"
                 >
                   Course 1 — 90 Hours
                 </th>
                 <th
-                  class="py-4 px-5 font-mono text-emerald-300 uppercase tracking-wider font-bold"
+                  class="py-4 px-5 font-mono text-[#66DC8A] uppercase tracking-[0.1em] text-xs font-medium"
                 >
                   Course 2 — 60 Hours
                 </th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#144536] text-slate-200">
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
+            <tbody class="divide-y divide-[rgba(242,247,246,0.10)] text-[#D4DEDB]">
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
                   Target Learner
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
                   Beginner → Intermediate programmers
                 </td>
-                <td class="py-4 px-5 font-medium text-slate-100">
-                  Intermediate / Working Professionals & Leads
+                <td class="py-4 px-5 text-[#F2F7F6]">
+                  Intermediate / Working Professionals &amp; Leads
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
                   Python Instruction
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  <span class="font-mono font-bold text-emerald-400">32h:</span>
-                  Learn Python from absolute setup through intermediate OOP &
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  <span class="font-mono text-[#66DC8A]">32h:</span>
+                  Learn Python from absolute setup through intermediate OOP &amp;
                   async.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400">5h:</span>
+                  <span class="font-mono text-[#66DC8A]">5h:</span>
                   Accelerated refresher focused strictly on GenAI types and
                   async I/O.
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
                   Prompt Engineering
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  <span class="font-mono font-bold text-emerald-400">7h:</span>
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  <span class="font-mono text-[#66DC8A]">7h:</span>
                   Fundamentals, roles, constraints, structured JSON parsing.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400">6h:</span>
+                  <span class="font-mono text-[#66DC8A]">6h:</span>
                   Optimization, prompt regression datasets, versioning,
                   edge-case tuning.
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
                   GenAI Architecture
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  <span class="font-mono font-bold text-emerald-400">20h:</span>
-                  Full application development, vector stores, RAG & Streamlit
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  <span class="font-mono text-[#66DC8A]">20h:</span>
+                  Full application development, vector stores, RAG &amp; Streamlit
                   UI.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400">15h:</span>
+                  <span class="font-mono text-[#66DC8A]">15h:</span>
                   Deeper GenAI engineering, model abstraction adapters, hybrid
                   reranking.
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">Agentic AI</td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  <span class="font-mono font-bold text-emerald-400">16h:</span>
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">Agentic AI</td>
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  <span class="font-mono text-[#66DC8A]">16h:</span>
                   Introduction, tool loops, state machines, single-agent apps.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400">16h:</span>
+                  <span class="font-mono text-[#66DC8A]">16h:</span>
                   Multi-agent supervisors, task graphs, state persistence,
                   reflection.
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
-                  LLMOps & Monitoring
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
+                  LLMOps &amp; Monitoring
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  Embedded organically within capstone & module projects.
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  Embedded organically within capstone &amp; module projects.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400"
-                    >Dedicated 6h:</span
-                  >
+                  <span class="font-mono text-[#66DC8A]">Dedicated 6h:</span>
                   Token cost accounting, tracing, telemetry, guardrails.
                 </td>
               </tr>
-              <tr class="hover:bg-[#0b2d23]/60">
-                <td class="py-4 px-5 font-semibold text-white">
+              <tr class="hover:bg-[#05130E]/70">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
                   Capstone Project
                 </td>
-                <td class="py-4 px-5 border-x border-[#144536]">
-                  <span class="font-mono font-bold text-emerald-400">15h:</span>
-                  End-to-end GenAI application with web UI & documentation.
+                <td class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)]">
+                  <span class="font-mono text-[#66DC8A]">15h:</span>
+                  End-to-end GenAI application with web UI &amp; documentation.
                 </td>
                 <td class="py-4 px-5">
-                  <span class="font-mono font-bold text-emerald-400">12h:</span>
-                  Deployed production system with full tracing, observability &
+                  <span class="font-mono text-[#66DC8A]">12h:</span>
+                  Deployed production system with full tracing, observability &amp;
                   tests.
                 </td>
               </tr>
-              <tr class="bg-[#061c15]">
-                <td class="py-4 px-5 font-semibold text-white">
-                  Main Course Objective
+              <tr class="bg-[#05130E]">
+                <td class="py-4 px-5 font-medium text-[#F2F7F6]">
+                  Primary Outcome
                 </td>
                 <td
-                  class="py-4 px-5 border-x border-[#144536] font-medium text-emerald-300"
+                  class="py-4 px-5 border-x border-[rgba(242,247,246,0.10)] text-[#66DC8A]"
                 >
                   Build a complete GenAI application from the ground up.
                 </td>
-                <td class="py-4 px-5 font-medium text-emerald-300">
+                <td class="py-4 px-5 text-[#66DC8A]">
                   Engineer, evaluate, observe and deploy GenAI / agentic systems
                   in production.
                 </td>
@@ -1861,42 +1849,45 @@
       </div>
     </section>
 
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
     <!-- Capstones Section -->
-    <section id="capstones" class="py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <h2
-            class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold"
-          >
-            Tangible Engineering Portfolio
+    <section id="capstones" class="py-20 brand-section">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- Brand Kit Section Header -->
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-10">
+          <h2 class="text-xs font-mono uppercase tracking-[0.12em] text-[#F2F7F6] font-semibold">
+            Engineering Portfolio
           </h2>
-          <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
-            What You Will Actually Build at Efficentrix
+          <span class="brand-tag">§04 / CAPSTONES</span>
+        </div>
+
+        <div class="max-w-2xl mb-12">
+          <p class="font-display text-3xl sm:text-5xl text-[#F2F7F6] leading-tight">
+            Cloud, retrieval, and agents — <span class="text-[#66DC8A] italic">shipped</span> end to end.
           </p>
-          <p class="mt-3 text-slate-300 text-sm">
-            Every capstone deliverable includes clean GitHub repositories,
-            Dockerized environments, unit-test coverage, and architecture
-            diagrams.
+          <p class="mt-3 text-[#C4CFCB] text-sm">
+            Every capstone deliverable includes structured GitHub repositories, Dockerized environments, test coverage, and architecture diagrams.
           </p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
           <!-- Capstone 1 -->
-          <div class="rounded-xl clean-card p-6 flex flex-col justify-between">
+          <div class="brand-card p-6 flex flex-col justify-between border-t-2 border-t-[#66DC8A]">
             <div>
-              <div
-                class="w-11 h-11 rounded-lg bg-[#041510] border border-[#1b5442] flex items-center justify-center text-emerald-400 mb-4"
-              >
-                <i data-lucide="book-open" class="w-5 h-5"></i>
-              </div>
               <span
-                class="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider"
+                class="font-mono text-[11px] text-[#66DC8A] uppercase tracking-[0.12em]"
                 >Course 1 Capstone</span
               >
-              <h3 class="text-lg font-bold text-white mt-1">
-                Autonomous Study & RAG Assistant
+              <h3 class="font-display text-2xl text-[#F2F7F6] mt-2">
+                Autonomous Study &amp; RAG Assistant
               </h3>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#C4CFCB] mt-3 leading-relaxed">
                 Ingests course documents and PDFs, chunks them with metadata,
                 calculates embeddings in FAISS, performs grounded retrieval,
                 triggers interactive quiz generation tools, and serves users via
@@ -1904,29 +1895,24 @@
               </p>
             </div>
             <div
-              class="mt-6 pt-4 border-t border-[#144536] flex items-center justify-between text-[11px] font-mono text-slate-400"
+              class="mt-6 pt-4 border-t border-[rgba(242,247,246,0.10)] flex items-center justify-between text-[11px] font-mono text-[#7C8C89]"
             >
               <span>RAG + Embeddings</span>
-              <span class="text-emerald-400 font-bold">Streamlit UI</span>
+              <span class="text-[#66DC8A]">Streamlit UI</span>
             </div>
           </div>
 
           <!-- Capstone 2 -->
-          <div class="rounded-xl clean-card p-6 flex flex-col justify-between">
+          <div class="brand-card p-6 flex flex-col justify-between border-t-2 border-t-[#66DC8A]">
             <div>
-              <div
-                class="w-11 h-11 rounded-lg bg-[#041510] border border-[#1b5442] flex items-center justify-center text-emerald-400 mb-4"
-              >
-                <i data-lucide="bot" class="w-5 h-5"></i>
-              </div>
               <span
-                class="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider"
-                >Course 1 & 2 Track</span
+                class="font-mono text-[11px] text-[#66DC8A] uppercase tracking-[0.12em]"
+                >Course 1 &amp; 2 Track</span
               >
-              <h3 class="text-lg font-bold text-white mt-1">
+              <h3 class="font-display text-2xl text-[#F2F7F6] mt-2">
                 Autonomous Project Mentor Agent
               </h3>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#C4CFCB] mt-3 leading-relaxed">
                 Decomposes engineering requests into discrete subtasks, invokes
                 web search and code execution tools, tracks state via
                 scratchpads, and dynamically replans upon tool errors to produce
@@ -1934,29 +1920,24 @@
               </p>
             </div>
             <div
-              class="mt-6 pt-4 border-t border-[#144536] flex items-center justify-between text-[11px] font-mono text-slate-400"
+              class="mt-6 pt-4 border-t border-[rgba(242,247,246,0.10)] flex items-center justify-between text-[11px] font-mono text-[#7C8C89]"
             >
               <span>Goal Planning</span>
-              <span class="text-emerald-400 font-bold">ReAct Loop</span>
+              <span class="text-[#66DC8A]">ReAct Loop</span>
             </div>
           </div>
 
           <!-- Capstone 3 -->
-          <div class="rounded-xl clean-card p-6 flex flex-col justify-between">
+          <div class="brand-card p-6 flex flex-col justify-between border-t-2 border-t-[#66DC8A]">
             <div>
-              <div
-                class="w-11 h-11 rounded-lg bg-[#041510] border border-[#1b5442] flex items-center justify-center text-emerald-400 mb-4"
-              >
-                <i data-lucide="activity" class="w-5 h-5"></i>
-              </div>
               <span
-                class="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider"
+                class="font-mono text-[11px] text-[#66DC8A] uppercase tracking-[0.12em]"
                 >Course 2 Capstone</span
               >
-              <h3 class="text-lg font-bold text-white mt-1">
+              <h3 class="font-display text-2xl text-[#F2F7F6] mt-2">
                 Observable Multi-Agent Enterprise API
               </h3>
-              <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+              <p class="text-xs sm:text-sm text-[#C4CFCB] mt-3 leading-relaxed">
                 Supervisor-driven agent mesh with specialized workers (Research,
                 Analysis, Writer), schema-enforced output validation,
                 distributed OpenTelemetry traces, and per-token budget
@@ -1964,37 +1945,45 @@
               </p>
             </div>
             <div
-              class="mt-6 pt-4 border-t border-[#144536] flex items-center justify-between text-[11px] font-mono text-slate-400"
+              class="mt-6 pt-4 border-t border-[rgba(242,247,246,0.10)] flex items-center justify-between text-[11px] font-mono text-[#7C8C89]"
             >
               <span>LLMOps + Tracing</span>
-              <span class="text-emerald-400 font-bold"
-                >Docker Microservice</span
-              >
+              <span class="text-[#66DC8A]">Docker Service</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section (Pricing Removed) -->
-    <section id="faq" class="py-20 bg-[#03110d] border-t border-[#144536]">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2
-            class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold"
-          >
-            Efficentrix Admissions FAQ
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 brand-section">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <!-- Brand Kit Section Header -->
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-10">
+          <h2 class="text-xs font-mono uppercase tracking-[0.12em] text-[#F2F7F6] font-semibold">
+            Admissions FAQ
           </h2>
-          <p class="mt-2 text-3xl font-extrabold text-white">
-            Frequently Asked Questions
+          <span class="brand-tag">§05 / QUESTIONS</span>
+        </div>
+
+        <div class="mb-10">
+          <p class="font-display text-3xl sm:text-4xl text-[#F2F7F6]">
+            Direct answers before you <span class="text-[#66DC8A] italic">enroll</span>.
           </p>
         </div>
 
-        <div class="space-y-3.5">
-          <div class="rounded-xl clean-card">
+        <div class="space-y-3">
+          <div class="brand-card">
             <button
               onclick="toggleFaq('faq-1')"
-              class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-white"
+              class="w-full p-5 text-left flex justify-between items-center text-sm font-medium text-[#F2F7F6]"
             >
               <span
                 >Which course should I choose? Course 1 (90h) or Course 2
@@ -2003,60 +1992,60 @@
               <i
                 id="faq-icon-1"
                 data-lucide="plus"
-                class="w-4 h-4 text-emerald-400 shrink-0"
+                class="w-4 h-4 text-[#66DC8A] shrink-0"
               ></i>
             </button>
             <div
               id="faq-1"
-              class="hidden px-5 pb-5 text-xs text-slate-300 leading-relaxed border-t border-[#144536] pt-3"
+              class="hidden px-5 pb-5 text-xs sm:text-sm text-[#C4CFCB] leading-relaxed border-t border-[rgba(242,247,246,0.10)] pt-3"
             >
               If you need a solid foundation in Python (variables, OOP, Asyncio,
               API handling) alongside GenAI development, pick
-              <strong>Course 1 (90 hours)</strong>. If you are already an active
+              <strong class="text-[#F2F7F6]">Course 1 (90 hours)</strong>. If you are already an active
               developer comfortable with Python, APIs, and data structures, and
               wish to focus on production agent architectures, reranked RAG, and
-              LLMOps, select <strong>Course 2 (60 hours)</strong>.
+              LLMOps, select <strong class="text-[#F2F7F6]">Course 2 (60 hours)</strong>.
             </div>
           </div>
 
-          <div class="rounded-xl clean-card">
+          <div class="brand-card">
             <button
               onclick="toggleFaq('faq-2')"
-              class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-white"
+              class="w-full p-5 text-left flex justify-between items-center text-sm font-medium text-[#F2F7F6]"
             >
               <span>How do I get upcoming batch dates and fee details?</span>
               <i
                 id="faq-icon-2"
                 data-lucide="plus"
-                class="w-4 h-4 text-emerald-400 shrink-0"
+                class="w-4 h-4 text-[#66DC8A] shrink-0"
               ></i>
             </button>
             <div
               id="faq-2"
-              class="hidden px-5 pb-5 text-xs text-slate-300 leading-relaxed border-t border-[#144536] pt-3"
+              class="hidden px-5 pb-5 text-xs sm:text-sm text-[#C4CFCB] leading-relaxed border-t border-[rgba(242,247,246,0.10)] pt-3"
             >
-              Click any <strong>Enquire Now</strong> button on this page and
+              Click any <strong class="text-[#F2F7F6]">Enquire</strong> button on this page and
               submit your details. You will immediately receive an automated
               email with the brochure, upcoming cohort timings, and fee
               structure, followed by a callback from our admissions team.
             </div>
           </div>
 
-          <div class="rounded-xl clean-card">
+          <div class="brand-card">
             <button
               onclick="toggleFaq('faq-3')"
-              class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-white"
+              class="w-full p-5 text-left flex justify-between items-center text-sm font-medium text-[#F2F7F6]"
             >
               <span>Do I need a high-end GPU or cloud machine?</span>
               <i
                 id="faq-icon-3"
                 data-lucide="plus"
-                class="w-4 h-4 text-emerald-400 shrink-0"
+                class="w-4 h-4 text-[#66DC8A] shrink-0"
               ></i>
             </button>
             <div
               id="faq-3"
-              class="hidden px-5 pb-5 text-xs text-slate-300 leading-relaxed border-t border-[#144536] pt-3"
+              class="hidden px-5 pb-5 text-xs sm:text-sm text-[#C4CFCB] leading-relaxed border-t border-[rgba(242,247,246,0.10)] pt-3"
             >
               No. Modern GenAI application development focuses on hosted LLM
               APIs, embedding endpoints, and lightweight vector indices
@@ -2065,10 +2054,10 @@
             </div>
           </div>
 
-          <div class="rounded-xl clean-card">
+          <div class="brand-card">
             <button
               onclick="toggleFaq('faq-4')"
-              class="w-full p-5 text-left flex justify-between items-center text-sm font-semibold text-white"
+              class="w-full p-5 text-left flex justify-between items-center text-sm font-medium text-[#F2F7F6]"
             >
               <span
                 >What certificate or credential do I receive upon
@@ -2077,15 +2066,15 @@
               <i
                 id="faq-icon-4"
                 data-lucide="plus"
-                class="w-4 h-4 text-emerald-400 shrink-0"
+                class="w-4 h-4 text-[#66DC8A] shrink-0"
               ></i>
             </button>
             <div
               id="faq-4"
-              class="hidden px-5 pb-5 text-xs text-slate-300 leading-relaxed border-t border-[#144536] pt-3"
+              class="hidden px-5 pb-5 text-xs sm:text-sm text-[#C4CFCB] leading-relaxed border-t border-[rgba(242,247,246,0.10)] pt-3"
             >
               Upon successfully defending your Capstone implementation, you
-              receive an Efficentrix industry certification credential along
+              receive an Efficentrix Group industry certification credential along
               with verifiable public links to your GitHub architecture
               portfolio.
             </div>
@@ -2094,28 +2083,28 @@
       </div>
     </section>
 
-    <!-- Bottom CTA Section (Pricing Removed & Basic Buttons) -->
+    <!-- Bottom CTA Section -->
     <section class="py-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div class="p-10 sm:p-12 rounded-2xl clean-card">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8">
+        <div class="p-8 sm:p-12 brand-card border-[#66DC8A]">
+          <p class="brand-label mb-3">COHORT ADMISSIONS</p>
           <h2
-            class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight"
+            class="font-display text-3xl sm:text-5xl text-[#F2F7F6] leading-tight"
           >
-            Transform Your Career with Efficentrix
+            The hub where your AI engineering <span class="text-[#66DC8A] italic">connects</span>.
           </h2>
-          <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-            Batches are capped at 25 engineers to guarantee personalized code
-            reviews and architecture defenses.
+          <p class="mt-4 text-[#C4CFCB] text-sm sm:text-base max-w-2xl">
+            Batches are capped at 25 engineers to guarantee direct code reviews and live architecture defenses.
           </p>
 
-          <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <div class="mt-8 flex flex-wrap gap-3">
             <button
               onclick="
                 openEnrollmentModal(
                   'Course 1: Generative AI Application Development (90h)',
                 )
               "
-              class="px-5 py-3 rounded-lg font-semibold text-sm btn-primary"
+              class="px-5 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary"
             >
               Enquire: Course 1 (90h)
             </button>
@@ -2125,7 +2114,7 @@
                   'Course 2: Generative AI & Agentic AI Engineering (60h)',
                 )
               "
-              class="px-5 py-3 rounded-lg font-semibold text-sm btn-secondary"
+              class="px-5 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-secondary"
             >
               Enquire: Course 2 (60h)
             </button>
@@ -2135,66 +2124,64 @@
                   'Efficentrix Complete Master Pass (Course 1 + 2)',
                 )
               "
-              class="px-5 py-3 rounded-lg font-semibold text-sm btn-secondary"
+              class="px-5 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-outline"
             >
               Enquire: Bundle Pass (150h)
             </button>
           </div>
 
           <div
-            class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs font-mono text-slate-300"
+            class="mt-8 pt-5 border-t border-[rgba(242,247,246,0.10)] flex flex-wrap items-center gap-6 text-xs font-mono text-[#7C8C89]"
           >
-            <span class="flex items-center gap-1.5"
-              ><i
-                data-lucide="shield-check"
-                class="w-3.5 h-3.5 text-emerald-400"
-              ></i>
-              100% Verified Curriculum</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><i data-lucide="award" class="w-3.5 h-3.5 text-emerald-400"></i>
-              Industry Credential</span
-            >
-            <span class="flex items-center gap-1.5"
-              ><i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i>
-              Capstone Defense</span
-            >
+            <span>— 100% Applied Curriculum</span>
+            <span>— Industry Credential</span>
+            <span>— Live Capstone Defense</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Orbit Divider -->
+    <div class="max-w-6xl mx-auto">
+      <div class="orbit-rule">
+        <span class="line"></span><span class="dot"></span><span class="line"></span>
+      </div>
+    </div>
+
     <!-- Footer -->
     <footer
-      class="border-t border-[#144536] bg-[#020c09] py-10 text-slate-400 text-xs"
+      class="py-12 text-[#7C8C89] text-xs"
     >
       <div
-        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6"
+        class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6"
       >
-        <div class="flex items-center gap-3">
-          <div
-            class="w-8 h-8 rounded-lg bg-[#08221a] border border-[#1b5442] flex items-center justify-center font-mono font-bold text-emerald-400 text-xs"
-          >
-            E
-          </div>
-          <div>
-            <span class="font-bold text-white tracking-wide">Efficentrix</span>
-            <span class="text-slate-600 mx-2">|</span>
-            <span>Applied Generative & Agentic AI Academy</span>
+        <div class="flex items-center gap-3.5">
+          <svg viewBox="0 0 1432 1490" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 shrink-0"  aria-label="Efficentrix Group Logo">
+  <path d="M 85.2 703.5 A 636.0 636.0 0 0 1 705.0 156.1" stroke="#F2F7F6" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1070.6 264.7 A 636.0 636.0 0 0 1 1274.5 1094.5" stroke="#F2F7F6" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1097.8 1299.9 A 636.0 636.0 0 0 1 160.9 1104.2" stroke="#F2F7F6" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="705" cy="157" r="132" fill="#F2F7F6"/>
+  <circle cx="1274" cy="1095" r="132" fill="#F2F7F6"/>
+  <circle cx="161" cy="1104" r="132" fill="#F2F7F6"/>
+</svg>
+          <div class="font-mono text-[11px] tracking-[0.08em]">
+            <span class="text-[#F2F7F6] uppercase">EFFICENTRIX GROUP</span>
+            <span class="mx-2 text-[#7C8C89]">·</span>
+            <span>APPLIED GENERATIVE &amp; AGENTIC AI ACADEMY</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-6 font-mono text-[11px]">
-          <a href="#courses" class="hover:text-emerald-300 transition-colors"
+        <div class="flex items-center gap-6 font-mono text-[11px] uppercase tracking-wider">
+          <a href="#courses" class="hover:text-[#66DC8A] transition-colors"
             >Programs</a
           >
-          <a href="#curriculum" class="hover:text-emerald-300 transition-colors"
+          <a href="#curriculum" class="hover:text-[#66DC8A] transition-colors"
             >Syllabus</a
           >
-          <a href="#comparison" class="hover:text-emerald-300 transition-colors"
+          <a href="#comparison" class="hover:text-[#66DC8A] transition-colors"
             >Comparison</a
           >
-          <a href="#faq" class="hover:text-emerald-300 transition-colors"
+          <a href="#faq" class="hover:text-[#66DC8A] transition-colors"
             >FAQ</a
           >
         </div>
@@ -2206,38 +2193,38 @@
     <!-- ===================================================================== -->
     <div
       id="liveDemoPopup"
-      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#030E02]/85 backdrop-blur-sm p-4"
     >
       <div
-        class="relative w-full max-w-md rounded-2xl clean-card p-6 sm:p-7 shadow-2xl text-left"
+        class="relative w-full max-w-md brand-card-accent p-6 sm:p-7 shadow-2xl text-left"
       >
         <!-- Close Button -->
         <button
           onclick="closeLiveDemoPopup()"
           aria-label="Close popup"
-          class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-[#0b2d23] transition-colors"
+          class="absolute top-4 right-4 text-[#7C8C89] hover:text-[#F2F7F6] p-1.5 transition-colors"
         >
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
         <!-- Live Badge -->
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#041510] border border-emerald-600/60 text-emerald-300 text-[11px] font-mono font-semibold mb-4"
+          class="inline-flex items-center gap-2 px-3 py-1 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] text-[11px] font-mono uppercase tracking-wider mb-4"
         >
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#66DC8A]"></span>
           <span id="demoPopupBadge">UPCOMING FREE LIVE SESSION</span>
         </div>
 
         <h3
           id="demoPopupTitle"
-          class="text-xl font-bold text-white leading-snug"
+          class="font-display text-2xl sm:text-[28px] text-[#F2F7F6] leading-snug"
         >
           Live Architecture Demo: Building Production Agentic AI
         </h3>
 
         <p
           id="demoPopupDesc"
-          class="mt-2.5 text-xs sm:text-sm text-slate-300 leading-relaxed"
+          class="mt-3 text-xs sm:text-sm text-[#C4CFCB] leading-relaxed"
         >
           Join our live interactive engineering walkthrough. See how multi-agent
           tool loops, RAG pipelines, and LLMOps guardrails work in real
@@ -2246,21 +2233,21 @@
 
         <!-- Date & Time Box -->
         <div
-          class="mt-4 p-3.5 rounded-lg bg-[#041510] border border-[#144536] space-y-2 text-xs font-mono"
+          class="mt-4 p-3.5 brand-recessed space-y-2 text-xs font-mono"
         >
-          <div class="flex items-center gap-2.5 text-slate-200">
+          <div class="flex items-center gap-2.5 text-[#F2F7F6]">
             <i
               data-lucide="calendar"
-              class="w-4 h-4 text-emerald-400 shrink-0"
+              class="w-3.5 h-3.5 text-[#66DC8A] shrink-0"
             ></i>
             <span id="demoPopupDate">Sunday, December 20, 2026</span>
           </div>
-          <div class="flex items-center gap-2.5 text-slate-200">
+          <div class="flex items-center gap-2.5 text-[#F2F7F6]">
             <i
               data-lucide="clock"
-              class="w-4 h-4 text-emerald-400 shrink-0"
+              class="w-3.5 h-3.5 text-[#66DC8A] shrink-0"
             ></i>
-            <span id="demoPopupTime">11:00 AM – 12:30 PM IST (Zoom Live)</span>
+            <span id="demoPopupTime">11:00 AM – 12:30 PM IST</span>
           </div>
         </div>
 
@@ -2268,13 +2255,13 @@
         <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
           <button
             onclick="registerForLiveDemo()"
-            class="flex-1 py-2.5 px-4 rounded-lg font-semibold text-sm btn-primary text-center"
+            class="flex-1 py-2.5 px-4 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary text-center"
           >
             Register for Free Demo
           </button>
           <button
             onclick="closeLiveDemoPopup()"
-            class="py-2.5 px-4 rounded-lg font-medium text-xs btn-secondary text-center"
+            class="py-2.5 px-4 rounded-[2px] text-xs font-mono btn-outline text-center"
           >
             Maybe Later
           </button>
@@ -2287,45 +2274,47 @@
     <!-- ===================================================================== -->
     <div
       id="enrollModal"
-      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#030E02]/85 backdrop-blur-sm p-4"
     >
       <div
-        class="relative w-full max-w-lg rounded-2xl clean-card p-6 sm:p-8 shadow-2xl text-left"
+        class="relative w-full max-w-lg brand-card p-6 sm:p-8 shadow-2xl text-left"
       >
         <!-- Close button -->
         <button
           onclick="closeEnrollmentModal()"
-          class="absolute top-5 right-5 text-slate-400 hover:text-white transition-colors p-1"
+          class="absolute top-5 right-5 text-[#7C8C89] hover:text-[#F2F7F6] transition-colors p-1"
         >
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
         <!-- Modal Header -->
-        <div class="flex items-center gap-3 mb-4">
-          <div
-            class="w-10 h-10 rounded-lg bg-[#041510] border border-[#1b5442] flex items-center justify-center text-emerald-400"
-          >
-            <i data-lucide="mail" class="w-5 h-5"></i>
-          </div>
+        <div class="flex items-center gap-3.5 mb-5">
+          <svg viewBox="0 0 1432 1490" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 shrink-0"  aria-label="Efficentrix Group Logo">
+  <path d="M 85.2 703.5 A 636.0 636.0 0 0 1 705.0 156.1" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1070.6 264.7 A 636.0 636.0 0 0 1 1274.5 1094.5" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <path d="M 1097.8 1299.9 A 636.0 636.0 0 0 1 160.9 1104.2" stroke="#66DC8A" stroke-width="58" stroke-linecap="round"/>
+  <circle cx="705" cy="157" r="132" fill="#66DC8A"/>
+  <circle cx="1274" cy="1095" r="132" fill="#66DC8A"/>
+  <circle cx="161" cy="1104" r="132" fill="#66DC8A"/>
+</svg>
           <div>
-            <h3 class="text-lg font-bold text-white">
-              Efficentrix Course Enquiry
+            <h3 class="font-display text-2xl text-[#F2F7F6]">
+              Efficentrix Registration
             </h3>
-            <p class="text-xs text-slate-300">
-              Submit your details to receive syllabus, batch dates &
-              confirmation email
+            <p class="text-xs text-[#7C8C89] font-mono">
+              Receive syllabus, batch schedule &amp; email confirmation
             </p>
           </div>
         </div>
 
-        <!-- Selected Program Indicator (No Price) -->
-        <div class="p-3.5 rounded-lg bg-[#041510] border border-[#144536] mb-5">
-          <div class="text-[11px] font-mono uppercase text-slate-400">
-            Selected Interest:
+        <!-- Selected Program Indicator -->
+        <div class="p-3.5 brand-recessed mb-5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#7C8C89]">
+            Selected Interest
           </div>
           <div
             id="modalCourseTitle"
-            class="text-sm font-bold text-emerald-300 mt-0.5"
+            class="text-sm font-medium text-[#66DC8A] mt-0.5"
           >
             Program Name
           </div>
@@ -2338,7 +2327,7 @@
           class="space-y-3.5"
         >
           <div>
-            <label class="block text-xs font-mono text-slate-200 mb-1"
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-[#C4CFCB] mb-1"
               >Full Name *</label
             >
             <input
@@ -2346,11 +2335,11 @@
               type="text"
               id="custName"
               placeholder="Aditya Sharma"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#041510] border border-[#1b5442] text-white text-xs focus:outline-none focus:border-emerald-400 transition-colors"
+              class="w-full px-3.5 py-2.5 rounded-[2px] brand-input text-xs"
             />
           </div>
           <div>
-            <label class="block text-xs font-mono text-slate-200 mb-1"
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-[#C4CFCB] mb-1"
               >Email Address *</label
             >
             <input
@@ -2358,11 +2347,11 @@
               type="email"
               id="custEmail"
               placeholder="aditya@domain.com"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#041510] border border-[#1b5442] text-white text-xs focus:outline-none focus:border-emerald-400 transition-colors"
+              class="w-full px-3.5 py-2.5 rounded-[2px] brand-input text-xs"
             />
           </div>
           <div>
-            <label class="block text-xs font-mono text-slate-200 mb-1"
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-[#C4CFCB] mb-1"
               >Phone Number (WhatsApp) *</label
             >
             <input
@@ -2370,16 +2359,16 @@
               type="tel"
               id="custPhone"
               placeholder="+91 98765 43210"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#041510] border border-[#1b5442] text-white text-xs focus:outline-none focus:border-emerald-400 transition-colors"
+              class="w-full px-3.5 py-2.5 rounded-[2px] brand-input text-xs"
             />
           </div>
           <div>
-            <label class="block text-xs font-mono text-slate-200 mb-1"
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-[#C4CFCB] mb-1"
               >Current Profile / Experience</label
             >
             <select
               id="custExp"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-[#041510] border border-[#1b5442] text-white text-xs focus:outline-none focus:border-emerald-400 transition-colors"
+              class="w-full px-3.5 py-2.5 rounded-[2px] brand-input text-xs"
             >
               <option>College Student / Fresher</option>
               <option>Junior Developer (0-2 years)</option>
@@ -2392,7 +2381,7 @@
           <button
             type="submit"
             id="btnSubmitEnroll"
-            class="w-full py-3 rounded-lg font-semibold text-sm btn-primary mt-4 flex items-center justify-center gap-2"
+            class="w-full py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary mt-4 flex items-center justify-center gap-2"
           >
             <span>Submit Enquiry</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -2402,21 +2391,21 @@
         <!-- Confirmation Feedback -->
         <div id="checkoutSuccess" class="hidden text-center py-6">
           <div
-            class="w-12 h-12 rounded-full bg-[#041510] border border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto mb-4"
+            class="w-11 h-11 bg-[#0A1D0C] border border-[#66DC8A] text-[#66DC8A] flex items-center justify-center mx-auto mb-4"
           >
-            <i data-lucide="check" class="w-6 h-6"></i>
+            <i data-lucide="check" class="w-5 h-5"></i>
           </div>
-          <h4 class="text-lg font-bold text-white">Enquiry Submitted!</h4>
+          <h4 class="font-display text-2xl text-[#F2F7F6]">Enquiry Submitted</h4>
           <p
-            class="text-xs text-slate-300 mt-2 max-w-sm mx-auto leading-relaxed"
+            class="text-xs text-[#C4CFCB] mt-2 max-w-sm mx-auto leading-relaxed"
           >
-            Thank you for registering with Efficentrix! We have sent a
+            Thank you for registering with Efficentrix. We have sent a
             confirmation email with your session/program details to your inbox
             (the live meeting link will be emailed before the demo begins).
           </p>
           <button
             onclick="closeEnrollmentModal()"
-            class="mt-6 px-5 py-2 rounded-lg btn-secondary font-medium text-xs"
+            class="mt-6 px-5 py-2 rounded-[2px] btn-secondary font-mono text-xs uppercase tracking-wider"
           >
             Close Window
           </button>
@@ -2480,16 +2469,16 @@
 
         if (target === "c1") {
           btnC1.className =
-            "px-5 py-2 rounded-lg font-semibold text-xs sm:text-sm btn-primary";
+            "px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary";
           btnC2.className =
-            "px-5 py-2 rounded-lg font-medium text-xs sm:text-sm text-slate-300 hover:text-white";
+            "px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-outline";
           contentC1.classList.remove("hidden");
           contentC2.classList.add("hidden");
         } else {
           btnC2.className =
-            "px-5 py-2 rounded-lg font-semibold text-xs sm:text-sm btn-primary";
+            "px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary";
           btnC1.className =
-            "px-5 py-2 rounded-lg font-medium text-xs sm:text-sm text-slate-300 hover:text-white";
+            "px-5 py-2.5 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-outline";
           contentC2.classList.remove("hidden");
           contentC1.classList.add("hidden");
         }
