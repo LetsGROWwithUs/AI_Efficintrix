@@ -296,6 +296,13 @@
             <a href="#faq" class="hover:text-[#66DC8A] transition-colors"
               >FAQ</a
             >
+            <button
+              type="button"
+              onclick="openCertModal()"
+              class="uppercase tracking-[0.08em] hover:text-[#66DC8A] transition-colors"
+            >
+              Certificate
+            </button>
           </div>
 
           <!-- Clean Brand Buttons -->
@@ -306,6 +313,13 @@
             >
               <span>Syllabus</span>
             </a>
+            <button
+              type="button"
+              onclick="openCertModal()"
+              class="md:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-mono tracking-wide btn-outline"
+            >
+              <span>Certificate</span>
+            </button>
             <button
               onclick="openEnrollmentModal('General Cohort Enquiry')"
               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary"
@@ -2076,7 +2090,8 @@
               Upon successfully defending your Capstone implementation, you
               receive an Efficentrix Group industry certification credential along
               with verifiable public links to your GitHub architecture
-              portfolio.
+              portfolio. Every certificate carries a unique ID that anyone can
+              validate using the Certificate option in the top menu.
             </div>
           </div>
         </div>
@@ -2184,6 +2199,13 @@
           <a href="#faq" class="hover:text-[#66DC8A] transition-colors"
             >FAQ</a
           >
+          <button
+            type="button"
+            onclick="openCertModal()"
+            class="uppercase tracking-wider hover:text-[#66DC8A] transition-colors"
+          >
+            Certificate
+          </button>
         </div>
       </div>
     </footer>
@@ -2413,6 +2435,87 @@
       </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- CERTIFICATE POPUP (looks up the "Certification" tab of the Sheet)      -->
+    <!-- ===================================================================== -->
+    <div
+      id="certModal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center bg-[#030E02]/85 backdrop-blur-sm p-4"
+      onclick="if (event.target === this) closeCertModal()"
+    >
+      <div class="relative w-full max-w-md brand-card-accent p-6 sm:p-7 shadow-2xl text-left max-h-[92vh] overflow-y-auto">
+        <button
+          type="button"
+          onclick="closeCertModal()"
+          class="absolute top-3 right-3 text-[#7C8C89] hover:text-[#66DC8A] transition-colors"
+          aria-label="Close"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <p class="brand-label mb-2">CERTIFICATE CHECK</p>
+        <h3 class="font-display text-3xl text-[#F2F7F6] leading-tight">
+          Validate your <span class="text-[#66DC8A] italic">certificate</span>
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-[#C4CFCB]">
+          Enter the Certificate ID printed on the credential to see its details.
+        </p>
+
+        <form id="certForm" onsubmit="handleCertVerify(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="certIdInput"
+            required
+            maxlength="40"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="e.g. EFX-2026-000123"
+            class="brand-input flex-1 min-w-0 px-4 py-3 rounded-[2px] text-sm font-mono uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder:text-[#7C8C89]"
+          />
+          <button
+            type="submit"
+            id="btnCertVerify"
+            class="px-5 py-3 rounded-[2px] text-xs font-mono uppercase tracking-wider btn-primary inline-flex items-center justify-center gap-2"
+          >
+            <span>Verify</span>
+          </button>
+        </form>
+
+        <div id="certResult" class="hidden mt-5" aria-live="polite">
+          <div class="brand-recessed p-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="certBadge" class="inline-block font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-[2px] border"></span>
+              <span id="certHeadline" class="text-sm text-[#F2F7F6] font-medium"></span>
+            </div>
+            <p id="certMessage" class="hidden mt-3 text-xs sm:text-sm text-[#C4CFCB]"></p>
+
+            <dl id="certDetails" class="hidden mt-4 space-y-3">
+              <div>
+                <dt class="brand-tag">Certificate ID</dt>
+                <dd id="certOutId" class="font-mono text-sm text-[#F2F7F6] mt-0.5 break-all"></dd>
+              </div>
+              <div>
+                <dt class="brand-tag">Name</dt>
+                <dd id="certOutName" class="text-sm text-[#F2F7F6] mt-0.5"></dd>
+              </div>
+              <div>
+                <dt class="brand-tag">Issued For</dt>
+                <dd id="certOutCourse" class="text-sm text-[#F2F7F6] mt-0.5"></dd>
+              </div>
+              <div>
+                <dt class="brand-tag">Email</dt>
+                <dd id="certOutEmail" class="font-mono text-sm text-[#F2F7F6] mt-0.5 break-all"></dd>
+              </div>
+              <div>
+                <dt class="brand-tag">Issued On</dt>
+                <dd id="certOutDate" class="font-mono text-sm text-[#F2F7F6] mt-0.5"></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       let selectedCourseName = "General Cohort Enquiry";
 
@@ -2420,13 +2523,15 @@
       document.addEventListener("DOMContentLoaded", () => {
         lucide.createIcons();
         initLiveDemoPopup();
+        initCertificateFromUrl();
       });
 
       // Live Demo Popup Logic (Controlled by SITE_CONFIG.demoStatus === 'live')
       function initLiveDemoPopup() {
         if (
           SITE_CONFIG.demoStatus &&
-          SITE_CONFIG.demoStatus.toLowerCase() === "live"
+          SITE_CONFIG.demoStatus.toLowerCase() === "live" &&
+          !new URLSearchParams(window.location.search).get("cert")
         ) {
           document.getElementById("demoPopupBadge").innerText =
             SITE_CONFIG.demoDetails.badge;
@@ -2517,6 +2622,138 @@
           if (icon) icon.setAttribute("data-lucide", "plus");
         }
         lucide.createIcons();
+      }
+
+      // ---------------------------------------------------------------
+      // Certificate popup (calls doGet on the Apps Script Web App, which
+      // looks the ID up in the "Certification" tab of the Sheet)
+      // ---------------------------------------------------------------
+      function setText(id, value) {
+        document.getElementById(id).textContent = value;
+      }
+
+      function openCertModal(prefillId) {
+        document.getElementById("certModal").classList.remove("hidden");
+        document.getElementById("certResult").classList.add("hidden");
+        const input = document.getElementById("certIdInput");
+        input.value = prefillId ? String(prefillId).toUpperCase() : "";
+        lucide.createIcons();
+        setTimeout(() => input.focus(), 50);
+      }
+
+      function closeCertModal() {
+        document.getElementById("certModal").classList.add("hidden");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeCertModal();
+      });
+
+      function showCertResult(kind, headline, message, cert) {
+        const badge = document.getElementById("certBadge");
+        const details = document.getElementById("certDetails");
+        const msg = document.getElementById("certMessage");
+
+        const styles = {
+          valid: "text-[#66DC8A] border-[#66DC8A] bg-[rgba(102,220,138,0.10)]",
+          revoked: "text-[#F5B454] border-[#F5B454] bg-[rgba(245,180,84,0.10)]",
+          invalid: "text-[#F28B82] border-[#F28B82] bg-[rgba(242,139,130,0.10)]",
+        };
+        const labels = { valid: "Verified", revoked: "Revoked", invalid: "Not found" };
+
+        badge.className =
+          "inline-block font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-[2px] border " +
+          styles[kind];
+        badge.textContent = labels[kind];
+        setText("certHeadline", headline);
+
+        if (message) {
+          msg.textContent = message;
+          msg.classList.remove("hidden");
+        } else {
+          msg.classList.add("hidden");
+        }
+
+        if (cert) {
+          setText("certOutId", cert.id || "-");
+          setText("certOutName", cert.name || "-");
+          setText("certOutCourse", cert.course || "-");
+          setText("certOutEmail", cert.maskedEmail || "-");
+          setText("certOutDate", cert.issueDate || "-");
+          details.classList.remove("hidden");
+        } else {
+          details.classList.add("hidden");
+        }
+
+        document.getElementById("certResult").classList.remove("hidden");
+      }
+
+      async function verifyCertificate(rawId) {
+        const id = String(rawId || "").trim().toUpperCase();
+        const btn = document.getElementById("btnCertVerify");
+        document.getElementById("certIdInput").value = id;
+        if (!id) return;
+
+        if (
+          !SITE_CONFIG.googleScriptUrl ||
+          SITE_CONFIG.googleScriptUrl ===
+            "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"
+        ) {
+          showCertResult("invalid", "Verification unavailable", "The verification service is not configured yet.", null);
+          return;
+        }
+
+        btn.disabled = true;
+        btn.querySelector("span").textContent = "Checking...";
+
+        try {
+          const url =
+            SITE_CONFIG.googleScriptUrl + "?action=verify&id=" + encodeURIComponent(id);
+          const res = await fetch(url, { method: "GET" });
+          const data = await res.json();
+
+          if (data.status === "success" && data.found && data.certificate) {
+            const cert = data.certificate;
+            if (String(cert.certStatus).toLowerCase() === "valid") {
+              showCertResult("valid", "This certificate is authentic.", "", cert);
+            } else {
+              showCertResult(
+                "revoked",
+                "This certificate is no longer valid.",
+                "It was issued by Efficentrix but has since been revoked. Contact us for details.",
+                cert,
+              );
+            }
+          } else if (data.status === "success") {
+            showCertResult(
+              "invalid",
+              "No certificate matches this ID.",
+              "Check the ID for typos. If it is correct and you still see this message, please contact Efficentrix.",
+              null,
+            );
+          } else {
+            showCertResult("invalid", "Could not verify right now.", data.message || "Please try again in a moment.", null);
+          }
+        } catch (err) {
+          console.error(err);
+          showCertResult("invalid", "Could not reach the verification service.", "Please check your connection and try again.", null);
+        } finally {
+          btn.disabled = false;
+          btn.querySelector("span").textContent = "Verify";
+        }
+      }
+
+      function handleCertVerify(e) {
+        e.preventDefault();
+        verifyCertificate(document.getElementById("certIdInput").value);
+      }
+
+      // Supports links / QR codes like: https://yoursite.com/?cert=EFX-2026-000123
+      function initCertificateFromUrl() {
+        const id = new URLSearchParams(window.location.search).get("cert");
+        if (!id) return;
+        openCertModal(id);
+        verifyCertificate(id);
       }
 
       // Enquiry Modal Management
